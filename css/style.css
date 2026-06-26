@@ -1,0 +1,415 @@
+/* =========================================================
+   DS3 Comunicaciones — estilos complementarios a Tailwind
+   Paleta de marca: azul oscuro #0D274D / celeste cisco #049FD9
+   Este archivo NO repite lo que Tailwind ya hace bien.
+   Solo cubre: tipografía, scrollbars, modal, tabs, details,
+   estados de foco y micro-interacciones.
+   ========================================================= */
+
+/* ---------- Tipografía ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap');
+
+:root {
+  --ds3-navy: #0D274D;
+  --ds3-blue: #049FD9;
+  --ds3-blue-dark: #0376a3;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  color: #1f2937;
+  background-color: #f8fafc;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+}
+
+/* Códigos de modelo (SKUs) con monoespaciada sutil */
+.sku, code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+/* ---------- Scrollbars ocultos (usados en varias secciones) ---------- */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Scrollbar visible pero fino, para los sidebars que sí quieras con barra */
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+.thin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 999px;
+}
+.thin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+/* ---------- Navegación de submenú (brand strip, fondo navy) ---------- */
+.nav-container {
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav-item {
+  position: relative;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+}
+
+.nav-item:hover {
+  background-color: rgba(4, 159, 217, 0.18);
+  transform: translateY(-1px);
+}
+
+.nav-item:hover span {
+  color: #ffffff;
+}
+
+.nav-item.active {
+  background-color: rgba(4, 159, 217, 0.25);
+}
+
+.nav-item.active span {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Línea de acento bajo el item activo/hover */
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background-color: var(--ds3-blue);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+}
+
+.nav-item:hover::after,
+.nav-item.active::after {
+  transform: scaleX(1);
+}
+
+.nav-icon {
+  transition: transform 0.2s ease;
+}
+
+.nav-item:hover .nav-icon {
+  transform: scale(1.08);
+}
+
+/* ---------- Miniaturas de producto ---------- */
+[onclick="toExchangeImage(this)"],
+.thumb {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+[onclick="toExchangeImage(this)"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px -2px rgba(13, 39, 77, 0.15);
+}
+
+[onclick="toExchangeImage(this)"].active-thumb {
+  border-color: var(--ds3-blue) !important;
+  box-shadow: 0 0 0 2px rgba(4, 159, 217, 0.25);
+}
+
+/* Imagen principal: cursor de zoom más claro */
+#img_main {
+  transition: transform 0.3s ease;
+}
+#img_main:hover {
+  transform: scale(1.02);
+}
+
+/* ---------- Modal de imagen ampliada ---------- */
+#image-modal {
+  backdrop-filter: blur(2px);
+  animation: ds3-fade-in 0.18s ease-out;
+}
+
+#image-modal #modal-image {
+  border-radius: 8px;
+  animation: ds3-zoom-in 0.2s ease-out;
+}
+
+#image-modal span {
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  line-height: 1;
+}
+#image-modal span:hover {
+  transform: scale(1.15) rotate(90deg);
+  opacity: 0.85;
+}
+
+@keyframes ds3-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ds3-zoom-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Tabs "Producto / Imágenes" ---------- */
+#product-tab,
+#images-tab {
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#product-tab:not(.bg-blue-600):hover,
+#images-tab:not(.bg-blue-600):hover {
+  background-color: #e2e8f0;
+}
+
+/* ---------- Acordeones de especificaciones (<details>) ---------- */
+details.group summary {
+  list-style: none;
+  user-select: none;
+}
+
+details.group summary::-webkit-details-marker {
+  display: none;
+}
+
+details.group > div {
+  animation: ds3-accordion-open 0.22s ease-out;
+}
+
+@keyframes ds3-accordion-open {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+details.group summary span {
+  transition: color 0.2s ease;
+}
+
+details.group[open] summary {
+  background-color: #eff6ff;
+}
+
+details.group[open] summary h3 {
+  color: var(--ds3-blue-dark);
+}
+
+/* ---------- Tarjetas de marcas (sidebar) ---------- */
+aside a img {
+  transition: filter 0.2s ease, transform 0.2s ease;
+  filter: grayscale(15%);
+}
+
+aside a:hover img {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+/* ---------- Tarjetas de "productos similares" ---------- */
+section a.group {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+section a.group:hover {
+  transform: translateY(-4px);
+}
+
+/* ---------- Botón "Comprar ahora" ---------- */
+a[href*="pedido.html"] {
+  box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.45);
+  transition: box-shadow 0.2s ease, transform 0.15s ease, background-color 0.2s ease;
+}
+
+a[href*="pedido.html"]:hover {
+  box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.55);
+  transform: translateY(-1px);
+}
+
+a[href*="pedido.html"]:active {
+  transform: translateY(0);
+}
+
+/* ---------- Botones de descarga (PDF/Manual/Especificaciones) ---------- */
+a[href$=".pdf"] {
+  transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+a[href$=".pdf"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px -3px rgba(0, 0, 0, 0.12);
+}
+
+/* ---------- Enlaces del breadcrumb ---------- */
+nav + div a,
+.breadcrumb a {
+  transition: color 0.15s ease;
+}
+
+/* ---------- Lista de precios (sidebar derecho) ---------- */
+#links-sidebar li a {
+  transition: padding-left 0.18s ease, color 0.15s ease;
+}
+
+#links-sidebar li:hover a {
+  padding-left: 6px;
+}
+
+/* ---------- Glow pulsante en el badge de categoría ---------- */
+@keyframes ds3-pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(4, 159, 217, 0.5); }
+  50% { box-shadow: 0 0 18px rgba(4, 159, 217, 0.9); }
+}
+
+.badge-glow {
+  animation: ds3-pulse-glow 2.6s ease-in-out infinite;
+}
+
+/* ---------- Caja de precio: brillo recorriendo el borde ---------- */
+.price-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(95, 208, 243, 0.18) 50%,
+    transparent 80%
+  );
+  background-size: 200% 100%;
+  animation: ds3-sheen 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ds3-sheen {
+  0% { background-position: 200% 0; }
+  100% { background-position: -50% 0; }
+}
+
+/* ---------- Patrón de circuito sutil (fondo del marco de imagen) ---------- */
+.circuit-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, var(--ds3-blue) 1px, transparent 1px),
+    linear-gradient(0deg, var(--ds3-blue) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at 50% 50%, black 0%, transparent 75%);
+}
+
+/* ---------- Patrón de circuito en sección oscura "También disponible" ---------- */
+.circuit-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  pointer-events: none;
+  background-image:
+    linear-gradient(90deg, #5FD0F3 1px, transparent 1px),
+    linear-gradient(0deg, #5FD0F3 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.circuit-section::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(4, 159, 217, 0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ===== FOOTER ===== */
+footer .ft-col h3 {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 12px;
+}
+
+footer .ft-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid #1e3a5f;
+  color: #93b4d4;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+footer .ft-social a:hover {
+  border-color: #049FD9;
+  color: #049FD9;
+}
+
+footer .ft-schedule {
+  background: #0f2d4a;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  margin-top: 8px;
+  color: #93b4d4;
+}
+
+footer .ft-schedule p {
+  margin: 2px 0;
+}
+
+footer .ft-badge {
+  background: #0f2d4a;
+  border: 1px solid #1e3a5f;
+  border-radius: 20px;
+  padding: 3px 10px;
+  font-size: 11px;
+  color: #5FD0F3;
+}
+
+/* ---------- Rotación imagen tarjetas productos similares ---------- */
+section a.group .flex-grow {
+  overflow: hidden;
+  border-radius: 8px;
+  perspective: 600px;
+}
+
+section a.group .flex-grow img {
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center center;
+  backface-visibility: visible;
+}
+
+section a.group:hover .flex-grow img {
+  transform: rotateY(360deg);
+}
+

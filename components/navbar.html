@@ -1,0 +1,274 @@
+<nav class="bg-white w-full shadow-md border">
+  <div class="container mx-auto px-4">
+    <!-- Desktop Navbar -->
+    <div class="hidden lg:flex justify-between items-center py-4">
+      <div class="flex items-center">
+        <img src="https://www.ds3comunicaciones.com/mikrotik/images/Logo1.jpg" alt="NetPeru Logo" class="h-12 mr-3" />
+      </div>
+      <div class="flex space-x-8 text-black">
+        <div class="flex items-center">
+          <i class="fas fa-phone-alt mr-2 text-black"></i>
+          <div>
+            <p class="text-sm font-bold">533-4339</p>
+            <p class="text-sm font-bold">994-428-965</p>
+          </div>
+        </div>
+        <div class="flex items-center">
+          <i class="fas fa-phone-alt mr-2 text-black"></i>
+          <div>
+            <p class="text-sm font-bold">99653-3223</p>
+            <p class="text-sm font-bold">937-514-867</p>
+          </div>
+        </div>
+        <div class="flex items-center">
+          <i class="fas fa-envelope mr-2 text-black"></i>
+          <span class="text-sm font-bold">netperu100@hotmail.com</span>
+        </div>
+        <div class="flex items-center">
+          <i class="fas fa-map-marker-alt mr-2 text-black"></i>
+          <span class="text-sm font-bold">Lima, PERÚ</span>
+        </div>
+        <img src="http://www.ds3comunicaciones.com/belden/images/amp_logo2-91x20.jpg" alt="AMP" class="h-6" />
+      </div>
+      <div class="flex items-center">
+        <button id="search-button" class="p-2 rounded-full hover:bg-gray-100 transition-colors">
+          <i class="fas fa-search text-black"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navbar -->
+    <div class="lg:hidden flex flex-col gap-2">
+      <div class="flex justify-between items-center py-2">
+        <div class="flex gap-1">
+          <button id="mobile-menu-button" class="p-2 rounded-full hover:bg-gray-300 transition-colors">
+            <i class="fas fa-bars text-black"></i>
+          </button>
+          <div class="flex items-center gap-2">
+            <img src="https://www.ds3comunicaciones.com/mikrotik/images/Logo1.jpg" alt="NetPeru Logo" class="h-7" />
+            <img src="http://www.ds3comunicaciones.com/belden/images/amp_logo2-91x20.jpg" alt="AMP Logo" class="h-5" />
+          </div>
+        </div>
+        <button id="mobile-search-button"
+          class="p-2 rounded-md hover:bg-gray-300 transition-colors border border-black flex gap-3 items-center">
+          <i class="fas fa-search text-black"></i>
+        </button>
+      </div>
+      <div class="py-2 pl-3">
+        <div class="flex items-start">
+          <i class="fas fa-phone-alt mt-1 mr-1 text-black"></i>
+          <p class="">996533223</p>
+          <i class="pl-4 fas fa-phone-alt mt-1 mr-1 text-black"></i>
+          <p class="">994428965</p>
+        </div>
+        <div class="flex items-center">
+          <i class="fas fa-envelope mr-1 text-black"></i>
+          <span>netperu100@hotmail.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menú móvil desplegable -->
+  <div id="mobile-menu"
+    class="fixed top-0 left-0 h-full w-80 bg-white shadow-xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out overflow-y-auto">
+    <div class="flex justify-end p-4">
+      <button id="close-menu" class="text-gray-500 hover:text-gray-700">
+        <i class="fas fa-times text-2xl"></i>
+      </button>
+    </div>
+
+    <div class="px-6 pb-8">
+      <!-- Enlaces AMP -->
+      <div class="flex flex-wrap justify-start gap-2">
+        <a href="https://www.ds3comunicaciones.com/AMP/index.html" id="menu"
+          class="border-b w-full block py-2 font-medium text-blue-500 hover:text-blue-600 transition-colors duration-200 text-sm">
+          Lista Completa AMP
+        </a>
+        <a href="https://www.ds3comunicaciones.com/AMP/index.html#cablecat5" id="menu"
+          class="border-b w-full block py-2 font-medium text-blue-500 hover:text-blue-600 transition-colors duration-200 text-sm">
+          Cable Cat 5E
+        </a>
+        <a href="https://www.ds3comunicaciones.com/AMP/index.html#cablecat6" id="menu"
+          class="border-b w-full block py-2 font-medium text-blue-500 hover:text-blue-600 transition-colors duration-200 text-sm">
+          Cable Cat 6
+        </a>
+        <a href="https://www.ds3comunicaciones.com/AMP/index.html#cablecat6" id="menu"
+          class="border-b w-full block py-2 font-medium text-blue-500 hover:text-blue-600 transition-colors duration-200 text-sm">
+          Cable Cat 6A
+        </a>
+        <a href="https://www.ds3comunicaciones.com/AMP/index.html" id="menu"
+          class="border-b w-full block py-2 font-medium text-blue-500 hover:text-blue-600 transition-colors duration-200 text-sm">
+          Cable Cat 7
+        </a>
+        <a href="https://www.ds3comunicaciones.com/AMP/index.html" id="menu"
+          class="border-b w-full block py-2 font-medium text-blue-500 hover:text-blue-600 transition-colors duration-200 text-sm">
+          Conectores RJ45
+        </a>
+        <a href="https://www.ds3comunicaciones.com/AMP/index.html" id="menu"
+          class="border-b w-full block py-2 font-medium text-blue-500 hover:text-blue-600 transition-colors duration-200 text-sm">
+          Patch Cord
+        </a>
+        <a href="https://www.ds3comunicaciones.com/AMP/index.html" id="menu"
+          class="border-b w-full block py-2 font-medium text-blue-500 hover:text-blue-600 transition-colors duration-200 text-sm">
+          Patch Panel
+        </a>
+      </div>
+
+      <!-- Lista de precios -->
+      <div class="mt-2">
+        <details class="group">
+          <summary class="flex justify-between items-center cursor-pointer list-none py-3 border-b">
+            <span class="font-bold text-gray-800">Lista de Precios</span>
+            <i class="fas fa-chevron-down text-gray-500 transition-transform"></i>
+          </summary>
+          <div class="mt-2">
+            <ul class="flex flex-col gap-2">
+              <li class="hover:bg-blue-50 rounded transition-colors">
+                <a href="https://www.ds3comunicaciones.com/AMP/precios_amp.html" target="_blank"
+                  class="block px-3 py-1.5 text-sm text-blue-600 hover:underline font-medium">Lista de precios AMP</a>
+              </li>
+              <li class="hover:bg-blue-50 rounded transition-colors">
+                <a href="https://www.ds3comunicaciones.com/amphenol/precios_amphenol.html" target="_blank"
+                  class="block px-3 py-1.5 text-sm text-blue-600 hover:underline font-medium">Lista de precios
+                  Amphenol</a>
+              </li>
+              <li class="hover:bg-blue-50 rounded transition-colors">
+                <a href="https://www.ds3comunicaciones.com/cisco/precios_cisco.html" target="_blank"
+                  class="block px-3 py-1.5 text-sm text-blue-600 hover:underline font-medium">Lista de precios CISCO</a>
+              </li>
+              <li class="hover:bg-blue-50 rounded transition-colors">
+                <a href="https://www.ds3comunicaciones.com/dlink/precios_dlink.html" target="_blank"
+                  class="block px-3 py-1.5 text-sm text-blue-600 hover:underline font-medium">Lista de precios
+                  D-Link</a>
+              </li>
+              <li class="hover:bg-blue-50 rounded transition-colors">
+                <a href="https://www.ds3comunicaciones.com/mikrotik/precios_mikrotik.html" target="_blank"
+                  class="block px-3 py-1.5 text-sm text-blue-600 hover:underline font-medium">Lista de precios
+                  Mikrotik</a>
+              </li>
+              <li class="hover:bg-blue-50 rounded transition-colors">
+                <a href="https://www.ds3comunicaciones.com/panduit/precios_panduit.html" target="_blank"
+                  class="block px-3 py-1.5 text-sm text-blue-600 hover:underline font-medium">Lista de precios
+                  Panduit</a>
+              </li>
+              <li class="hover:bg-blue-50 rounded transition-colors">
+                <a href="https://www.ds3comunicaciones.com/ubiquiti/precios_ubiquiti.html" target="_blank"
+                  class="block px-3 py-1.5 text-sm text-blue-600 hover:underline font-medium">Lista de precios
+                  Ubiquiti</a>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </div>
+
+      <!-- Marcas -->
+      <div class="mt-2">
+        <details class="group">
+          <summary class="flex justify-between items-center cursor-pointer list-none py-3 border-b">
+            <span class="font-bold text-gray-800">Marcas</span>
+            <i class="fas fa-chevron-down text-gray-500 transition-transform"></i>
+          </summary>
+          <div class="flex flex-col items-center justify-center gap-2 mt-2">
+            <a href="https://www.ds3comunicaciones.com/AMP/index.html"
+              class="flex items-center justify-center p-2 rounded-md hover:bg-gray-100 transition-all hover:-translate-y-0.5">
+              <img src="http://www.ds3comunicaciones.com/belden/images/amp_logo2-91x20.jpg" alt="AMP"
+                class="max-w-[100px] max-h-8 w-auto h-auto object-contain" />
+            </a>
+            <a href="https://www.ds3comunicaciones.com/cisco/index.html"
+              class="flex items-center justify-center p-2 rounded-md hover:bg-gray-100 transition-all hover:-translate-y-0.5">
+              <img src="http://www.ds3comunicaciones.com/cisco/images/logo-cisco.gif" alt="Cisco"
+                class="max-w-[100px] max-h-8 w-auto h-auto object-contain" />
+            </a>
+            <a href="https://www.ds3comunicaciones.com/mikrotik/index.html"
+              class="flex items-center justify-center p-2 rounded-md hover:bg-gray-100 transition-all hover:-translate-y-0.5">
+              <img src="http://www.ds3comunicaciones.com/belden/images/mikrotik_logo-100x24.png" alt="MikroTik"
+                class="max-w-[100px] max-h-8 w-auto h-auto object-contain" />
+            </a>
+            <a href="https://www.ds3comunicaciones.com/ubiquiti/index.html"
+              class="flex items-center justify-center p-2 rounded-md hover:bg-gray-100 transition-all hover:-translate-y-0.5">
+              <img src="http://www.ds3comunicaciones.com/belden/images/ubnt_logo-100x47.png" alt="Ubiquiti"
+                class="max-w-[100px] max-h-8 w-auto h-auto object-contain" />
+            </a>
+            <a href="https://www.ds3comunicaciones.com/panduit/index.html"
+              class="flex items-center justify-center p-2 rounded-md hover:bg-gray-100 transition-all hover:-translate-y-0.5">
+              <img src="http://www.ds3comunicaciones.com/panduit/images/panduit_logo.jpg" alt="Panduit"
+                class="max-w-[100px] max-h-8 w-auto h-auto object-contain" />
+            </a>
+            <a href="https://www.ds3comunicaciones.com/dlink/index.html"
+              class="flex items-center justify-center p-2 rounded-md hover:bg-gray-100 transition-all hover:-translate-y-0.5">
+              <img src="http://www.ds3comunicaciones.com/belden/images/D-Link_Logo-100x26.jpg" alt="D-Link"
+                class="max-w-[100px] max-h-8 w-auto h-auto object-contain" />
+            </a>
+            <a href="https://www.ds3comunicaciones.com/tplink/"
+              class="flex items-center justify-center p-2 rounded-md hover:bg-gray-100 transition-all hover:-translate-y-0.5">
+              <img src="http://www.ds3comunicaciones.com/belden/images/tp-link_logo-100x13.jpg" alt="TP-Link"
+                class="max-w-[100px] max-h-8 w-auto h-auto object-contain" />
+            </a>
+          </div>
+        </details>
+      </div>
+
+      <!-- Contacto -->
+      <div class="mt-4">
+        <h3 class="text-lg font-bold mb-4 border-b pb-2">Contacto</h3>
+        <div class="space-y-3">
+          <div class="flex items-start">
+            <i class="fas fa-phone-alt mt-1 mr-3 text-black"></i>
+            <div>
+              <p class="font-medium">533-4339</p>
+              <p class="text-sm">994-428-965</p>
+            </div>
+          </div>
+          <div class="flex items-start">
+            <i class="fas fa-phone-alt mt-1 mr-3 text-black"></i>
+            <div>
+              <p class="font-medium">99653-3223</p>
+              <p class="text-sm">937-514-867</p>
+            </div>
+          </div>
+          <div class="flex items-center">
+            <i class="fas fa-envelope mr-3 text-black"></i>
+            <span>netperu100@hotmail.com</span>
+          </div>
+          <div class="flex items-center">
+            <i class="fas fa-map-marker-alt mr-3 text-black"></i>
+            <span>Lima, PERÚ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay -->
+  <div id="menu-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+</nav>
+
+<!-- Modal de Búsqueda -->
+<section id="search-modal" class="fixed top-0 left-0 right-0 bottom-0 h-screen w-full px-5 pt-7 anim none z-50"
+  style="background-color: rgba(0, 0, 0, 0.575)">
+  <div class="max-w-[600px] mx-auto flex gap-2 justify-between">
+    <form name="form1" method="get" action="https://www.ds3comunicaciones.com/find.html"
+      class="mx-auto flex items-center justify-between px-1 border w-full rounded-md bg-white"
+      enctype="application/x-www-form-urlencoded">
+      <div class="flex items-center w-full">
+        <i class="fa-solid fa-magnifying-glass ps-2 text-gray-500"></i>
+        <input name="q" type="text" class="outline-none px-3 py-3 w-full" placeholder="Buscar..." required />
+      </div>
+      <input type="hidden" name="cx" value="partner-pub-9265252540298851:f2549i3fi60" />
+      <input type="hidden" name="cof" value="FORID:10" />
+      <input type="hidden" name="ie" value="ISO-8859-1" />
+      <div
+        class="cursor-pointer px-3 py-1 rounded-md text-sm relative flex items-center bg-blue-500 text-white hover:bg-blue-600 transition-colors">
+        <input name="sa" type="submit" value="Buscar" class="cursor-pointer bg-transparent border-none text-white" />
+        <i class="fa-solid fa-caret-right ml-1"></i>
+      </div>
+    </form>
+    <div class="mx-auto text-end">
+      <button id="close-search"
+        class="cursor-pointer text-white text-2xl flex items-center justify-center w-[35px] h-[42px] rounded-md font-medium hover:bg-gray-700 transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+  </div>
+</section>

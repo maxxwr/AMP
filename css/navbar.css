@@ -1,0 +1,388 @@
+/* =========================================================
+   DS3 Comunicaciones — navbar.css
+   Estilo moderno y profesional para el navbar AMP
+   ========================================================= */
+
+/* ---------- Importar fuente moderna ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ---------- Variables ---------- */
+:root {
+  --brand-dark: #0D274D;
+  --brand-blue: #049FD9;
+  --brand-blue-light: rgba(4, 159, 217, 0.12);
+  --brand-glow: rgba(4, 159, 217, 0.4);
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-med: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Navbar principal ---------- */
+nav.bg-white {
+  font-family: 'Inter', sans-serif;
+  border-bottom: none !important;
+  box-shadow: 0 2px 24px -4px var(--brand-glow) !important;
+  transition: box-shadow var(--transition-med);
+  position: relative;
+}
+
+nav.bg-white:hover {
+  box-shadow: 0 4px 32px -4px var(--brand-glow) !important;
+}
+
+/* ---------- Logo ---------- */
+nav img {
+  transition: filter var(--transition-fast), transform var(--transition-fast);
+  filter: drop-shadow(0 0 0px transparent);
+}
+
+nav img:hover {
+  filter: drop-shadow(0 0 8px var(--brand-glow));
+  transform: scale(1.04);
+}
+
+/* ---------- Info de contacto desktop ---------- */
+nav .text-sm.font-bold {
+  transition: color var(--transition-fast);
+  letter-spacing: 0.01em;
+}
+
+nav .flex.items-center:hover .text-sm.font-bold {
+  color: var(--brand-blue);
+}
+
+/* Iconos de contacto con animación pulse */
+nav .fa-phone-alt,
+nav .fa-envelope,
+nav .fa-map-marker-alt {
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+nav .flex.items-center:hover .fa-phone-alt {
+  color: var(--brand-blue) !important;
+  transform: rotate(-15deg) scale(1.2);
+}
+
+nav .flex.items-center:hover .fa-envelope {
+  color: var(--brand-blue) !important;
+  transform: scale(1.2) translateY(-1px);
+}
+
+nav .flex.items-center:hover .fa-map-marker-alt {
+  color: var(--brand-blue) !important;
+  transform: scale(1.2) translateY(-2px);
+}
+
+/* ---------- Botón de búsqueda ---------- */
+#search-button,
+#mobile-search-button {
+  transition: all var(--transition-fast);
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+#search-button::before,
+#mobile-search-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, var(--brand-blue-light), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+#search-button:hover::before,
+#mobile-search-button:hover::before {
+  opacity: 1;
+}
+
+#search-button:hover,
+#mobile-search-button:hover {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 12px var(--brand-blue-light), inset 0 0 8px var(--brand-blue-light);
+}
+
+#search-button i,
+#mobile-search-button i {
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+#search-button:hover i,
+#mobile-search-button:hover i {
+  transform: scale(1.18) rotate(8deg);
+  color: var(--brand-blue) !important;
+}
+
+/* ---------- Botón hamburguesa ---------- */
+#mobile-menu-button {
+  transition: all var(--transition-fast);
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+#mobile-menu-button:hover {
+  background-color: var(--brand-blue-light) !important;
+  border-color: rgba(4, 159, 217, 0.4);
+  box-shadow: 0 0 10px var(--brand-blue-light);
+}
+
+#mobile-menu-button i {
+  transition: transform var(--transition-med), color var(--transition-fast);
+}
+
+#mobile-menu-button:hover i {
+  color: var(--brand-blue) !important;
+  transform: rotate(90deg);
+}
+
+/* ---------- Menú móvil lateral ---------- */
+#mobile-menu {
+  border-right: 2px solid rgba(4, 159, 217, 0.25);
+  box-shadow: 6px 0 30px -4px rgba(4, 159, 217, 0.2) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%) !important;
+}
+
+/* Header del menú móvil con gradiente */
+#mobile-menu .flex.justify-end.p-4 {
+  background: linear-gradient(135deg, var(--brand-dark) 0%, #1a3f6e 100%);
+  margin: 0;
+  padding: 12px 16px !important;
+  border-bottom: 1px solid rgba(4, 159, 217, 0.3);
+}
+
+/* ---------- Links del menú móvil ---------- */
+#mobile-menu a[id="menu"],
+#mobile-menu a[id="menu2"] {
+  position: relative;
+  transition: all var(--transition-fast);
+  padding-left: 4px;
+  border-radius: 6px;
+  margin-bottom: 1px;
+}
+
+/* Barra lateral animada */
+#mobile-menu a[id="menu"]::before,
+#mobile-menu a[id="menu2"]::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 60%;
+  background: linear-gradient(180deg, var(--brand-blue), #5FD0F3);
+  border-radius: 0 3px 3px 0;
+  transition: width var(--transition-fast);
+}
+
+#mobile-menu a[id="menu"]:hover::before,
+#mobile-menu a[id="menu2"]:hover::before {
+  width: 3px;
+}
+
+#mobile-menu a[id="menu"]:hover,
+#mobile-menu a[id="menu2"]:hover {
+  padding-left: 14px;
+  color: var(--brand-blue) !important;
+  background-color: var(--brand-blue-light);
+}
+
+/* ---------- Details / Accordion del menú móvil ---------- */
+#mobile-menu details summary {
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+  border-radius: 8px;
+  padding: 10px 8px;
+  user-select: none;
+}
+
+#mobile-menu details summary:hover {
+  background: linear-gradient(90deg, var(--brand-blue-light), transparent);
+  color: var(--brand-blue);
+}
+
+#mobile-menu details[open] > summary {
+  background: linear-gradient(90deg, rgba(4, 159, 217, 0.08), transparent);
+  border-bottom: 1px solid rgba(4, 159, 217, 0.15);
+  border-radius: 8px 8px 0 0;
+}
+
+#mobile-menu details[open] summary span {
+  color: var(--brand-blue);
+  font-weight: 700;
+}
+
+#mobile-menu details .fa-chevron-down {
+  transition: transform var(--transition-med), color var(--transition-fast);
+}
+
+#mobile-menu details[open] .fa-chevron-down {
+  transform: rotate(180deg);
+  color: var(--brand-blue);
+}
+
+/* ---------- Lista de precios en menú móvil ---------- */
+#mobile-menu li {
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#mobile-menu li a {
+  transition: padding-left var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+  border-radius: 6px;
+  display: block;
+}
+
+#mobile-menu li:hover {
+  background: linear-gradient(90deg, var(--brand-blue-light), transparent) !important;
+}
+
+#mobile-menu li:hover a {
+  padding-left: 12px;
+  color: var(--brand-blue) !important;
+}
+
+/* ---------- Logos de marcas en menú móvil ---------- */
+#mobile-menu .flex.flex-col a {
+  border-radius: 8px;
+  transition: all var(--transition-fast);
+  border: 1px solid transparent;
+}
+
+#mobile-menu .flex.flex-col a img {
+  transition: filter var(--transition-fast), transform var(--transition-fast);
+  filter: grayscale(15%);
+}
+
+#mobile-menu .flex.flex-col a:hover {
+  border-color: rgba(4, 159, 217, 0.3);
+  background-color: rgba(4, 159, 217, 0.04) !important;
+  box-shadow: 0 2px 12px -4px var(--brand-glow);
+}
+
+#mobile-menu .flex.flex-col a:hover img {
+  filter: grayscale(0%) drop-shadow(0 0 6px var(--brand-glow));
+  transform: scale(1.06);
+}
+
+/* ---------- Sección Contacto en menú móvil ---------- */
+#mobile-menu h3 {
+  background: linear-gradient(90deg, var(--brand-dark), var(--brand-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Botón cerrar menú ---------- */
+#close-menu {
+  transition: all var(--transition-fast);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  color: white !important;
+}
+
+#close-menu:hover {
+  background-color: rgba(4, 159, 217, 0.2);
+  border-color: var(--brand-blue);
+  color: #5FD0F3 !important;
+  transform: rotate(90deg);
+  box-shadow: 0 0 10px var(--brand-glow);
+}
+
+/* ---------- Modal de búsqueda ---------- */
+#search-modal {
+  backdrop-filter: blur(6px);
+}
+
+#search-modal input[type="text"] {
+  transition: box-shadow var(--transition-fast);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+}
+
+#search-modal input[type="text"]:focus {
+  box-shadow: 0 0 0 2px rgba(4, 159, 217, 0.4);
+  outline: none;
+}
+
+#search-modal .bg-blue-500 {
+  background: linear-gradient(135deg, var(--brand-blue), #0376a3) !important;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 10px -2px var(--brand-glow);
+}
+
+#search-modal .bg-blue-500:hover {
+  background: linear-gradient(135deg, #0688ba, var(--brand-dark)) !important;
+  box-shadow: 0 4px 18px -2px var(--brand-glow);
+  transform: translateY(-1px);
+}
+
+/* ---------- Overlay menú móvil ---------- */
+#menu-overlay {
+  backdrop-filter: blur(3px);
+  transition: opacity var(--transition-med);
+}
+
+/* ---------- Scrollbar oculta ---------- */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Animación entrada menú móvil ---------- */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+#mobile-menu.translate-x-0 a,
+#mobile-menu.translate-x-0 details {
+  animation: slideInLeft 0.3s ease forwards;
+}
+
+/* ---------- Responsive: navbar inferior mobile ---------- */
+@media (max-width: 1023px) {
+  nav.bg-white .py-2.pl-3 {
+    background: linear-gradient(90deg, rgba(4,159,217,0.04), transparent);
+    border-top: 1px solid rgba(4,159,217,0.1);
+    font-size: 0.82rem;
+  }
+
+  nav.bg-white .py-2.pl-3 .fa-phone-alt,
+  nav.bg-white .py-2.pl-3 .fa-envelope {
+    color: var(--brand-blue) !important;
+  }
+}
+
+/* ---------- Focus accesibilidad ---------- */
+nav button:focus-visible,
+nav a:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
