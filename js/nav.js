@@ -1,117 +1,128 @@
-document.addEventListener('DOMContentLoaded', function() {
-    // Cargar el navbar
-    fetch('./components/navbar.html')
-        .then(response => response.text())
-        .then(data => {
-            document.body.insertAdjacentHTML('afterbegin', data);
-            initializeNavbar();
-            initializeMobileMenu();
-            initializeSearchModal();
-            addDynamicStyles();
-        })
-        .catch(error => console.error('Error loading navbar:', error));
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        const response = await fetch("./components/navbar.html");
+        if (!response.ok) {
+            throw new Error("No se pudo cargar el navbar.");
+        }
+
+        const html = await response.text();
+        document.body.insertAdjacentHTML("afterbegin", html);
+        addDynamicStyles();
+        initializeMobileMenu();
+        initializeSearchModal();
+    } catch (error) {
+        console.error("Error loading navbar:", error);
+    }
 });
 
-function initializeNavbar() {
-    // Menú hamburguesa (versión simplificada que será reemplazada por initializeMobileMenu)
-    const mobileMenuButton = document.getElementById('mobile-menu-button');
-    if (mobileMenuButton) {
-        const icon = mobileMenuButton.querySelector('i');
-        mobileMenuButton.addEventListener('click', function() {
-            if (icon) {
-                icon.classList.toggle('fa-bars');
-                icon.classList.toggle('fa-times');
-            }
-        });
-    }
-}
-
 function initializeMobileMenu() {
-    const mobileMenuButton = document.getElementById('mobile-menu-button');
-    const closeMenuButton = document.getElementById('close-menu');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const menuOverlay = document.getElementById('menu-overlay');
+    const mobileMenu = document.getElementById("mobile-menu");
+    const menuButton = document.getElementById("mobile-menu-button");
+    const closeButton = document.getElementById("close-menu");
+    const overlay = document.getElementById("menu-overlay");
 
-    if (!mobileMenuButton || !mobileMenu) return;
+    if (!mobileMenu || !menuButton) return;
+    let menuOpen = false;
 
-    mobileMenuButton.addEventListener('click', () => {
-        mobileMenu.classList.remove('-translate-x-full');
-        mobileMenu.classList.remove('hidden');
-        if (menuOverlay) menuOverlay.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-        
-        // Cambiar ícono
-        const icon = mobileMenuButton.querySelector('i');
-        if (icon) {
-            icon.classList.remove('fa-bars');
-            icon.classList.add('fa-times');
+    function changeIcon(open) {
+        const icon = menuButton.querySelector("i");
+        if (!icon) return;
+        icon.classList.toggle("fa-bars", !open);
+        icon.classList.toggle("fa-times", open);
+    }
+
+    function lockScroll(lock) {
+        document.body.style.overflow = lock ? "hidden" : "";
+        document.documentElement.style.overflow = lock ? "hidden" : "";
+    }
+
+    function openMenu() {
+        if (menuOpen) return;
+        menuOpen = true;
+        mobileMenu.classList.remove("-translate-x-full");
+        overlay?.classList.remove("hidden");
+        mobileMenu.setAttribute("aria-hidden", "false");
+        menuButton.setAttribute("aria-expanded", "true");
+        changeIcon(true);
+        lockScroll(true);
+        closeButton?.focus();
+    }
+
+    function closeMenu() {
+        if (!menuOpen) return;
+        menuOpen = false;
+        mobileMenu.classList.add("-translate-x-full");
+        overlay?.classList.add("hidden");
+        mobileMenu.setAttribute("aria-hidden", "true");
+        menuButton.setAttribute("aria-expanded", "false");
+        changeIcon(false);
+        lockScroll(false);
+        menuButton.focus();
+    }
+
+    menuButton.addEventListener("click", openMenu);
+    closeButton?.addEventListener("click", closeMenu);
+    overlay?.addEventListener("click", closeMenu);
+    mobileMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", closeMenu);
+    });
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+            closeMenu();
         }
     });
-
-    if (closeMenuButton) {
-        closeMenuButton.addEventListener('click', closeMobileMenu);
-    }
-
-    if (menuOverlay) {
-        menuOverlay.addEventListener('click', closeMobileMenu);
-    }
-
-    function closeMobileMenu() {
-        mobileMenu.classList.add('-translate-x-full');
-        if (menuOverlay) menuOverlay.classList.add('hidden');
-        document.body.style.overflow = '';
-        
-        // Cambiar ícono
-        const icon = mobileMenuButton.querySelector('i');
-        if (icon) {
-            icon.classList.remove('fa-times');
-            icon.classList.add('fa-bars');
-        }
-    }
 }
 
 function initializeSearchModal() {
-    const searchModal = document.getElementById('search-modal');
-    const searchButton = document.getElementById('search-button');
-    const mobileSearchButton = document.getElementById('mobile-search-button');
-    const closeSearch = document.getElementById('close-search');
+    const modal = document.getElementById("search-modal");
+    const desktopButton = document.getElementById("search-button");
+    const mobileButton = document.getElementById("mobile-search-button");
+    const closeButton = document.getElementById("close-search");
 
-    function openSearchModal() {
-        if (searchModal) {
-            searchModal.classList.remove('none');
-            searchModal.classList.add('anim');
-            document.body.style.overflow = 'hidden';
+    if (!modal) return;
+    function lockScroll(lock) {
+        document.body.style.overflow = lock ? "hidden" : "";
+        document.documentElement.style.overflow = lock ? "hidden" : "";
+    }
+
+    function openModal() {
+        modal.classList.remove("none");
+        modal.classList.add("anim");
+        modal.setAttribute("aria-hidden", "false");
+        lockScroll(true);
+        setTimeout(() => {
+            modal.querySelector("input[name='q']")?.focus();
+        }, 100);
+    }
+
+    function closeModal() {
+        modal.classList.add("none");
+        modal.classList.remove("anim");
+        modal.setAttribute("aria-hidden", "true");
+        lockScroll(false);
+    }
+
+    desktopButton?.addEventListener("click", openModal);
+    mobileButton?.addEventListener("click", openModal);
+    closeButton?.addEventListener("click", closeModal);
+    modal.addEventListener("click", e => {
+        if (e.target === modal) {
+            closeModal();
         }
-    }
+    });
 
-    function closeSearchModal() {
-        if (searchModal) {
-            searchModal.classList.add('none');
-            document.body.style.overflow = '';
-        }
-    }
-
-    if (searchButton) searchButton.addEventListener('click', openSearchModal);
-    if (mobileSearchButton) mobileSearchButton.addEventListener('click', openSearchModal);
-    if (closeSearch) closeSearch.addEventListener('click', closeSearchModal);
-
-    if (searchModal) {
-        searchModal.addEventListener('click', function(e) {
-            if (e.target === searchModal) {
-                closeSearchModal();
-            }
-        });
-    }
-
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && searchModal && !searchModal.classList.contains('none')) {
-            closeSearchModal();
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+            closeModal();
         }
     });
 }
 
 function addDynamicStyles() {
-    const style = document.createElement('style');
+    if (document.getElementById("navbar-style")) return;
+    const style = document.createElement("style");
+    style.id = "navbar-style";
+
     style.textContent = `
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
         
@@ -125,7 +136,7 @@ function addDynamicStyles() {
         }
         
         .none {
-            display: none;
+            display:none !important;
         }
         
         /* Estilos para el menú móvil */
